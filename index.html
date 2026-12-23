@@ -1,158 +1,517 @@
-<!DOCTYPE HTML>
-<!--
-	Dimension by HTML5 UP
-	html5up.net | @ajlkn
-	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
--->
-<html>
-	<head>
-		<title>Shlok Vane | Software Engineer &amp; AI Builder</title>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-		<meta name="description" content="Shlok Vane: software engineering intern, AI builder and hackathon regular from Pune, India." />
-		<meta name="theme-color" content="#0b0b12" />
-		<link rel="stylesheet" href="assets/css/main.css" />
-		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
-	</head>
-	<body class="is-preload">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Shlok Vane | Software Engineer & AI Builder</title>
+<meta name="description" content="Shlok Vane: software engineering intern, AI builder and hackathon regular from Pune, India.">
+<meta name="theme-color" content="#0a0a0c">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0a0c; --panel:rgba(255,255,255,.035); --panel2:rgba(255,255,255,.06);
+  --line:rgba(255,255,255,.09); --line2:rgba(255,255,255,.16);
+  --txt:#f4f2ec; --mut:#a09da6; --gold:#d8b26a; --violet:#8b7cff;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{background:var(--bg);color:var(--txt);font-family:'Inter',system-ui,sans-serif;font-size:16px;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+::selection{background:rgba(216,178,106,.3)}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:'Sora',sans-serif;letter-spacing:-.02em}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.ch{display:inline-block;will-change:transform}
 
-		<!-- Wrapper -->
-			<div id="wrapper">
+/* ambience: morphing orbs */
+#orb1,#orb2{position:fixed;border-radius:50%;filter:blur(110px);pointer-events:none;z-index:0}
+#orb1{width:60vw;height:60vw;min-width:480px;min-height:480px;top:-18%;right:-14%;background:radial-gradient(circle,rgba(139,124,255,.16),transparent 62%);animation:drift1 26s ease-in-out infinite alternate,morph 14s ease-in-out infinite}
+#orb2{width:48vw;height:48vw;min-width:380px;min-height:380px;bottom:-16%;left:-12%;background:radial-gradient(circle,rgba(216,178,106,.12),transparent 62%);animation:drift2 32s ease-in-out infinite alternate,morph 18s ease-in-out infinite reverse}
+@keyframes drift1{to{transform:translate(-9vw,10vh) scale(1.12)}}
+@keyframes drift2{to{transform:translate(8vw,-8vh) scale(1.08)}}
+@keyframes morph{0%{border-radius:58% 42% 55% 45%/48% 55% 45% 52%}50%{border-radius:42% 58% 40% 60%/55% 42% 58% 45%}100%{border-radius:60% 40% 48% 52%/42% 60% 40% 58%}}
+#grain{position:fixed;inset:0;z-index:40;pointer-events:none;opacity:.045;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E")}
+#sprog{position:fixed;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--gold),#e9d5a1);transform:scaleX(0);transform-origin:0 0;z-index:70;pointer-events:none}
 
-				<!-- Header -->
-					<header id="header">
-						<div class="logo"><span class="icon fa-gem"></span></div>
-						<div class="content">
-							<div class="inner">
-								<h1>Shlok Vane</h1>
-								<p>Software engineer &amp; AI builder &middot; Pune, India<br />
-								44+ hackathons &middot; 23+ projects shipped &middot; open to internships</p>
-							</div>
-						</div>
-						<nav>
-							<ul>
-								<li><a href="#intro">Intro</a></li>
-								<li><a href="#about">About</a></li>
-								<li><a href="#projects">Projects</a></li>
-								<li><a href="#experience">Experience</a></li>
-								<li><a href="#certs">Certs</a></li>
-								<li><a href="#contact">Contact</a></li>
-							</ul>
-						</nav>
-					</header>
+/* cursor */
+#cursor,#cursorRing{position:fixed;top:-3px;left:-3px;pointer-events:none;z-index:90;border-radius:50%;mix-blend-mode:difference;display:none}
+#cursor{width:6px;height:6px;background:#fff}
+#cursorRing{width:36px;height:36px;border:1px solid rgba(255,255,255,.8);transition:width .25s,height .25s,top .25s,left .25s}
+#cursorRing.big{width:58px;height:58px;top:-14px;left:-14px}
+@media(hover:hover) and (pointer:fine){#cursor,#cursorRing{display:block}}
 
-				<!-- Main -->
-					<div id="main">
+/* loader */
+#loader{position:fixed;inset:0;z-index:100;overflow:hidden}
+#loader .half{position:absolute;left:0;width:100%;height:50.5%;background:var(--bg);z-index:1}
+#loader .half.t{top:0}#loader .half.b{bottom:0}
+#loader .lcenter{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;z-index:2}
+#loader .bar{width:110px;height:1px;background:var(--line);overflow:hidden}
+#loader .bar i{display:block;height:100%;width:36%;background:var(--gold);animation:load 1.1s linear infinite}
+@keyframes load{from{transform:translateX(-110%)}to{transform:translateX(310%)}}
+#loader span{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.34em;color:var(--mut)}
+#loader .pct{font-family:'Sora',sans-serif;font-size:38px;font-weight:600;color:var(--txt)}
 
-						<!-- Intro -->
-							<article id="intro">
-								<h2 class="major">Hello, world.</h2>
-								<p>I'm a college student at <strong>Cusrow Wadia Institute of Technology, Pune</strong>, currently interning as a <strong>Software Engineering Intern at Nurofin</strong>, a fintech + AI company, and serving as <strong>Secretary at YUKTI</strong>.</p>
-								<p>My happy place is the intersection of <strong>AI and cybersecurity</strong>: I learn by building real projects and by competing. Between hackathons, CTFs and shipping side projects, I'm usually exploring how things break and how to build them better.</p>
-								<ul class="statline">
-									<li><b>44+</b>hackathons entered</li>
-									<li><b>23+</b>projects shipped</li>
-									<li><b>16+</b>certificates</li>
-									<li><b>1</b>leadership role</li>
-								</ul>
-								<ul class="actions">
-									<li><a href="#projects" class="button primary">See my work</a></li>
-									<li><a href="#contact" class="button">Get in touch</a></li>
-								</ul>
-							</article>
+/* nav */
+nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:60;display:flex;align-items:center;gap:8px;padding:8px;border:1px solid var(--line);border-radius:100px;background:rgba(12,12,15,.6);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);max-width:calc(100vw - 24px)}
+.logo{font-family:'JetBrains Mono',monospace;font-size:13px;padding:6px 14px;white-space:nowrap}
+.logo b{color:var(--gold);font-weight:600}
+.navlinks{display:flex;gap:2px}
+.navlinks a{font-family:'JetBrains Mono',monospace;font-size:11.5px;letter-spacing:.1em;color:var(--mut);padding:9px 16px;border-radius:100px;transition:.2s;white-space:nowrap}
+.navlinks a:hover{color:var(--txt);background:var(--panel2)}
+#burger{display:none;background:none;border:0;color:var(--txt);font-size:20px;padding:8px 16px;cursor:pointer}
+@media(max-width:760px){
+  nav{left:12px;right:12px;transform:none;justify-content:space-between}
+  .navlinks{position:fixed;top:66px;left:12px;right:12px;flex-direction:column;background:rgba(14,14,18,.97);border:1px solid var(--line);border-radius:20px;padding:12px;gap:4px;opacity:0;visibility:hidden;transform:translateY(-8px);transition:.25s}
+  .navlinks.open{opacity:1;visibility:visible;transform:none}
+  .navlinks a{padding:13px 16px}
+  #burger{display:block}
+}
 
-						<!-- About -->
-							<article id="about">
-								<h2 class="major">About</h2>
-								<p>Teaches himself AI tooling and agentic workflows faster than his laptop can compile. Cybersecurity curious: CTFs, network scanning, and asking &ldquo;wait, is this safe?&rdquo;. Fueled by chai and deadlines.</p>
-								<p>Speaks English, Hindi and fluent Marathi, learning Japanese. Second-year Computer &amp; IoT diploma, class of 2028.</p>
-							</article>
+/* hero */
+#home{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:130px 20px 90px;position:relative;z-index:1}
+.badge{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:100px;padding:8px 18px;font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.22em;color:var(--mut);background:var(--panel)}
+.badge .dot{width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px var(--gold);animation:pulse 2.4s infinite}
+@keyframes pulse{50%{opacity:.35}}
+#home h1{font-size:clamp(46px,10vw,118px);line-height:1.02;font-weight:600;margin:30px 0 8px}
+#home h1 .serif{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;color:var(--gold);letter-spacing:0}
+#home .sub{max-width:560px;color:var(--mut);font-size:clamp(15.5px,2vw,18.5px);line-height:1.7}
+#home .sub b{color:var(--txt);font-weight:500}
+.cta-row{display:flex;gap:12px;margin-top:38px;flex-wrap:wrap;justify-content:center}
+.btn{font-family:'JetBrains Mono',monospace;font-size:12.5px;letter-spacing:.08em;padding:16px 30px;border-radius:100px;transition:background .25s,color .25s,border-color .25s,box-shadow .25s;cursor:pointer;border:1px solid transparent;display:inline-block}
+.btn.solid{background:var(--txt);color:#0b0b0d;font-weight:600}
+.btn.solid:hover{background:var(--gold);box-shadow:0 14px 40px rgba(216,178,106,.22)}
+.btn.ghost{border-color:var(--line2);color:var(--txt)}
+.btn.ghost:hover{border-color:var(--gold);color:var(--gold)}
+.scrollcue{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.34em;color:var(--mut);animation:cue 2.4s infinite}
+@keyframes cue{50%{transform:translate(-50%,7px);opacity:.35}}
 
-						<!-- Projects -->
-							<article id="projects">
-								<h2 class="major">Projects</h2>
-								<p>Things I've built and shipped. NEW = fresh off the keyboard, LIVE = running in production.</p>
-								<div class="pgrid">
-<div class="pcard"><span class="tag">AI · infrastructure</span><h3>LLM Gateway<span class="badge-new">NEW</span></h3><p>A self-hosted LLM gateway: per-team budgets in SQLite, token-bucket rate limits, automatic failover across openai, anthropic and ollama, Prometheus metrics and Grafana dashboards. FastAPI + Docker.</p><ul class="plinks"><a href="https://github.com/shlokgit-04/llm-gateway" target="_blank" rel="noopener">Code</a></ul></div>
-<div class="pcard"><span class="tag">AI · retrieval</span><h3>RAG Pipeline<span class="badge-new">NEW</span></h3><p>Hybrid retrieval pipeline: BM25 + dense embeddings fused with reciprocal rank fusion, citations on every answer, pluggable Chroma/Qdrant backends and hit@5 / MRR eval harness.</p><ul class="plinks"><a href="https://github.com/shlokgit-04/rag-pipeline" target="_blank" rel="noopener">Code</a></ul></div>
-<div class="pcard"><span class="tag">AI · multi-agent</span><h3>Agent Workflow<span class="badge-new">NEW</span></h3><p>LangGraph multi-agent supervisor: planner, worker and reviewer agents with SQLite + Chroma memory, step retries, and a human-escalation path that parks a run and resumes on approval.</p><ul class="plinks"><a href="https://github.com/shlokgit-04/agent-workflow" target="_blank" rel="noopener">Code</a></ul></div>
-<div class="pcard"><span class="tag">Health tech · signal processing</span><h3>Pulso<span class="badge-live">LIVE</span></h3><p>Optical heart-rate and wellness telemetry from your phone camera: fingertip PPG with flashlight, face rPPG, a real DSP pipeline (Butterworth bandpass, FFT), live waveform, HRV and daily PDF/CSV reports. React, TypeScript, Tailwind, Clerk, Supabase.</p><ul class="plinks"><a href="https://shlok.is-a.dev/pulso/" target="_blank" rel="noopener">Live app</a><a href="https://github.com/shlokgit-04/pulso" target="_blank" rel="noopener">Code</a></ul></div>
-<div class="pcard"><span class="tag">RAG · LangGraph · blockchain</span><h3>ProofLoom<span class="badge-live">LIVE</span></h3><p>Retrieval-augmented Q&amp;A over your own documents, built on LangChain + LangGraph, with every answer anchored to a tamper-evident hash-chained ledger anyone can verify endpoint-by-endpoint.</p><ul class="plinks"><a href="https://proofloom.onrender.com" target="_blank" rel="noopener">Live app</a><a href="https://github.com/shlokgit-04/proofloom" target="_blank" rel="noopener">Code</a></ul></div>
-<div class="pcard"><span class="tag">AI · education</span><h3>DoubtSetu<span class="badge-live">LIVE</span></h3><p>Snap your doubt, get the concept: an AI tutor for class 6-12 that explains school questions step by step in Marathi, Hindi or English, then quizzes you on the same topic.</p><ul class="plinks"><a href="https://doubtsetu-xm13.onrender.com" target="_blank" rel="noopener">Live app</a><a href="https://github.com/shlokgit-04/doubtsetu" target="_blank" rel="noopener">Code</a></ul></div>
-<div class="pcard"><span class="tag">AI · security</span><h3>ShardGate<span class="badge-live">LIVE</span></h3><p>A privacy-first AI document assistant: documents encrypted with AES-256-GCM and the key shattered with Shamir&#x27;s Secret Sharing, so the master key never exists whole at rest.</p><ul class="plinks"><a href="https://shardgate-1.onrender.com" target="_blank" rel="noopener">Live app</a><a href="https://github.com/shlokgit-04/ShardGate" target="_blank" rel="noopener">Code</a></ul></div>
-<div class="pcard"><span class="tag">WebXR · Meta VR Start</span><h3>FocusBoard VR<span class="badge-live">LIVE</span></h3><p>A hands-first seated focus desk in VR, built with the Immersive Web SDK: grab your tools, dim the room and run focus sessions right in the browser.</p><ul class="plinks"><a href="https://shlok.is-a.dev/focusboard-vr/" target="_blank" rel="noopener">Live app</a><a href="https://github.com/shlokgit-04/focusboard-vr" target="_blank" rel="noopener">Code</a></ul></div>
-<div class="pcard"><span class="tag">PWA · DSA</span><h3>StreakForge<span class="badge-live">LIVE</span></h3><p>An offline-first streak companion for the LeetCode grind: daily rotating problem plan, GitHub-style heat grid and spaced-repetition revision. No backend, no accounts.</p><ul class="plinks"><a href="https://shlok.is-a.dev/streakforge/" target="_blank" rel="noopener">Live app</a><a href="https://github.com/shlokgit-04/streakforge" target="_blank" rel="noopener">Code</a></ul></div>
-<div class="pcard"><span class="tag">AI · computer vision</span><h3>SkinLens<span class="badge-live">LIVE</span></h3><p>AI skin analysis from your webcam via YouCam&#x27;s Skin Analysis API: one selfie, eight HD skin-concern scores and detection masks overlaid in a tap.</p><ul class="plinks"><a href="https://skinlens-awqb.onrender.com" target="_blank" rel="noopener">Live app</a><a href="https://github.com/shlokgit-04/skinlens" target="_blank" rel="noopener">Code</a></ul></div>
-<div class="pcard"><span class="tag">AI · healthcare safety</span><h3>MedGate Sentinel<span class="badge-live">LIVE</span></h3><p>A human-in-the-loop safety gate for clinical AI agents: review queue, untrusted-text evidence quoted verbatim, audit log. Built for Orcathon 2026.</p><ul class="plinks"><a href="https://shlok.is-a.dev/medgate-sentinel/" target="_blank" rel="noopener">Live app</a><a href="https://medgate-sentinel.onrender.com" target="_blank" rel="noopener">API</a><a href="https://github.com/shlokgit-04/medgate-sentinel" target="_blank" rel="noopener">Code</a><a href="https://vimeo.com/1239189879" target="_blank" rel="noopener">Demo</a></ul></div>
-<div class="pcard"><span class="tag">AI · for India</span><h3>Samajh<span class="badge-live">LIVE</span></h3><p>Plain-language explanations for Indian paperwork and government forms, powered by Gemma, so forms stop being a puzzle.</p><ul class="plinks"><a href="https://samajh-dl23.onrender.com" target="_blank" rel="noopener">Live app</a><a href="https://github.com/shlokgit-04/samajh" target="_blank" rel="noopener">Code</a></ul></div>
-<div class="pcard"><span class="tag">LLM security · AWS</span><h3>Prompt-Injection Gatekeeper<span class="badge-live">LIVE</span></h3><p>A security layer that screens an AI agent&#x27;s tool calls before they execute, so injected instructions can&#x27;t hijack the agent (AWS Agent Experience Hackathon).</p><ul class="plinks"><a href="https://shlok.is-a.dev/prompt-injection-gatekeeper/" target="_blank" rel="noopener">Live app</a><a href="https://prompt-injection-gatekeeper.onrender.com" target="_blank" rel="noopener">API</a><a href="https://github.com/shlokgit-04/prompt-injection-gatekeeper" target="_blank" rel="noopener">Code</a></ul></div>
-<div class="pcard"><span class="tag">AI · research</span><h3>PhytoBridge<span class="badge-live">LIVE</span></h3><p>An evidence explorer bridging traditional medicinal plant knowledge to phytochemical data and PubMed literature (EthnoHack 2026).</p><ul class="plinks"><a href="https://phytobridge.onrender.com" target="_blank" rel="noopener">Live app</a><a href="https://github.com/shlokgit-04/phytobridge" target="_blank" rel="noopener">Code</a></ul></div>
-<div class="pcard"><span class="tag">UI/UX · policy engine</span><h3>Gate Console<span class="badge-live">LIVE</span></h3><p>A trust review dashboard for AI agents with a real deterministic policy engine behind it, built for Arbiter Hacks.</p><ul class="plinks"><a href="https://gate-console.onrender.com" target="_blank" rel="noopener">Live app</a><a href="https://github.com/shlokgit-04/gate-console" target="_blank" rel="noopener">Code</a><a href="https://github.com/shlokgit-04/gate-console-policy-engine" target="_blank" rel="noopener">Policy engine</a></ul></div>
-<div class="pcard"><span class="tag">Cryptography</span><h3>SplitKey<span class="badge-live">LIVE</span></h3><p>Shamir 3-of-5 key custody for private AI agents: a key split into five shards, any three needed to recover it.</p><ul class="plinks"><a href="https://splitkey-1.onrender.com" target="_blank" rel="noopener">Live app</a><a href="https://github.com/shlokgit-04/splitkey" target="_blank" rel="noopener">Code</a></ul></div>
-<div class="pcard"><span class="tag">AI · healthcare safety</span><h3>MedGate<span class="badge-live">LIVE</span></h3><p>A clinical action review console: the human side of a healthcare AI agent&#x27;s safety gate. Review queue, evidence view, audit log and plain-language policy knobs (Orcathon 2026).</p><p class="paward">UnivaBio hackathon: TOP 100 PROJECTS (932 entries, $40,000 prize pool)</p><ul class="plinks"><a href="https://shlok.is-a.dev/medgate/" target="_blank" rel="noopener">Live app</a><a href="https://medgate-z2b1.onrender.com" target="_blank" rel="noopener">API</a><a href="https://github.com/shlokgit-04/medgate" target="_blank" rel="noopener">Code</a></ul></div>
-<div class="pcard"><span class="tag">AI · personal engine</span><h3>AOS Engine<span class="badge-live">LIVE</span></h3><p>An AI operating-system-style personal engine: one layer that plans, remembers and acts across your daily tools. Python / TypeScript.</p><ul class="plinks"><a href="https://aos-engine-0un8.onrender.com" target="_blank" rel="noopener">Live app</a><a href="https://github.com/shlokgit-04/AOS_engine" target="_blank" rel="noopener">Code</a></ul></div>
-<div class="pcard"><span class="tag">Full-stack · OCR</span><h3>OMR Checker<span class="badge-live">LIVE</span></h3><p>A web app that grades OMR answer sheets automatically. Express backend with a Vite + React frontend; scan, upload and get results in seconds instead of evenings with a red pen.</p><ul class="plinks"><a href="https://omr.shlok.runs-on.dev" target="_blank" rel="noopener">Live demo</a><a href="https://github.com/shlokgit-04/omr-" target="_blank" rel="noopener">Code</a></ul></div>
-<div class="pcard"><span class="tag">Full-stack · internship</span><h3>Vendor Payment System<span class="badge-live">LIVE</span></h3><p>A vendor payment workflow built and tested during my software engineering internship at Nurofin.</p><ul class="plinks"><a href="https://github.com/shlokgit-04/vendor-payment-system" target="_blank" rel="noopener">Code</a></ul></div>
-<div class="pcard"><span class="tag">Productivity</span><h3>Revision Radar<span class="badge-live">LIVE</span></h3><p>A backwards exam-revision planner: plans from the exam date and re-cuts itself when you slip.</p><ul class="plinks"><a href="https://revision-radar.shlok.runs-on.dev" target="_blank" rel="noopener">Live app</a><a href="https://github.com/shlokgit-04/revision-radar" target="_blank" rel="noopener">Code</a></ul></div>
-<div class="pcard"><span class="tag">AI · personal assistant</span><h3>JASS AI<span class="badge-live">LIVE</span></h3><p>A personal AI assistant web app: real accounts, per-user task lists, zero-cost AI chat with a server-enforced free-model selector, saved chat history, export and delete-account.</p><ul class="plinks"><a href="https://jass-ai.onrender.com" target="_blank" rel="noopener">Live app</a><a href="https://github.com/shlokgit-04/JASS-AI" target="_blank" rel="noopener">Code</a></ul></div>
-<div class="pcard"><span class="tag">Engineering</span><h3>SelfLeveling OS Project<span class="badge-live">LIVE</span></h3><p>An end-to-end documented engineering project on automatic self-leveling behavior, from problem statement to working system.</p><ul class="plinks"><a href="https://github.com/shlokgit-04" target="_blank" rel="noopener">Docs on GitHub</a></ul></div>
-<div class="pcard"><span class="tag">Rapid prototyping</span><h3>Hackathon Builds<span class="badge-live">LIVE</span></h3><p>Rapid prototypes built across 40+ hackathons on Devpost: ideas to working demos in 24 to 48 hours, sometimes running on adrenaline alone.</p><ul class="plinks"><a href="#projects">See the lineup</a></ul></div>
-								</div>
-							</article>
+/* chips marquee (mobile) */
+.chipmarq{display:none;overflow:hidden;max-width:640px;width:100%;margin-top:34px;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.chipmarq .track{display:inline-flex;gap:10px;padding-right:10px;animation:marq 30s linear infinite;will-change:transform}
+@keyframes marq{to{transform:translateX(-50%)}}
+.chipmarq span{font-family:'JetBrains Mono',monospace;font-size:11.5px;padding:9px 16px;border-radius:100px;border:1px solid var(--line);color:var(--mut);white-space:nowrap}
+@media(max-width:760px){.chipmarq{display:block}}
 
-						<!-- Experience -->
-							<article id="experience">
-								<h2 class="major">Experience</h2>
-<div class="xp"><span class="yr">2026</span><h3>Software Engineering Intern</h3><span class="org">NUROFIN · FINTECH + AI</span><p>Engineered software in a fintech-AI environment, sharpening full-stack and problem-solving skills. Completed the internship in 2026 with a certificate.</p></div>
-<div class="xp"><span class="yr">2026</span><h3>Secretary</h3><span class="org">YUKTI</span><p>Contributing to organizational initiatives, coordinating events and leading from the front on campus.</p></div>
-<div class="xp"><span class="yr">PRESENT</span><h3>SY Diploma Student</h3><span class="org">CUSROW WADIA INSTITUTE OF TECHNOLOGY, PUNE</span><p>Second-year Computer and IoT diploma student, running on hackathons, side projects and an unreasonable amount of curiosity.</p></div>
-							</article>
+/* sphere (hero backdrop) */
+#stage{position:absolute;inset:0;z-index:-1;perspective:1000px;pointer-events:none;mask-image:radial-gradient(circle at 50% 46%,transparent 26%,#000 62%);-webkit-mask-image:radial-gradient(circle at 50% 46%,transparent 26%,#000 62%);opacity:.85}
+#sphere{position:absolute;top:50%;left:50%;width:0;height:0;transform-style:preserve-3d}
+.chip{position:absolute;top:0;left:0;white-space:nowrap;font-family:'JetBrains Mono',monospace;font-size:12px;padding:9px 17px;border-radius:100px;border:1px solid var(--line);background:rgba(14,14,18,.78);backdrop-filter:blur(4px);color:var(--mut);will-change:transform,opacity;cursor:pointer;pointer-events:auto;transition:color .2s,border-color .2s}
+.chip i{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--gold);margin-right:9px;vertical-align:1px}
+@media(max-width:760px){#stage{display:none}}
 
-						<!-- Certs -->
-							<article id="certs">
-								<h2 class="major">Certifications</h2>
-<div class="cert"><span class="org">miniOrange · Jan 2026</span><h3>IdentityShield Summit &#x27;26 Certificate</h3><p>IAM and identity security summit certification.</p></div>
-<div class="cert"><span class="org">Google · Feb 2026</span><h3>Gemini Certification for Students (K12)</h3><p>Working with Google&#x27;s Gemini AI tools, formally certified.</p></div>
-<div class="cert"><span class="org">2 certificates · Nov 2026</span><h3>Product Space: Agentic AI + AI Product Hackathon</h3><p>Participation certificates for both Product Space hackathons (team vaneshlok04).</p></div>
-<div class="cert"><span class="org">IGDTUW Delhi · IIIT Delhi · Team Techneex</span><h3>Kritical Hacks 2026 + HackIIITD, ESYA&#x27;26</h3><p>Two inter-college hackathon participation certificates.</p></div>
-<div class="cert"><span class="org">Affecio · Why Code · DevHarbour</span><h3>AFFECIO HACKS &#x27;26 · WhyCode.4u · Orcathon</h3><p>Three participation certificates across community hackathons.</p></div>
-<div class="cert"><span class="org">JNTUH Hyderabad · Omnirush</span><h3>Neural Storm 2026 + Omnirush Agentic Buildathon</h3><p>Participation certificates from both agentic-AI builds.</p></div>
-<div class="cert"><span class="org">Hackyard · aiLights Association, Switzerland</span><h3>Build 2026 × ByteAsk (YC F26) + Hack Apertus</h3><p>Open-source challenge certificate plus Hack Apertus Online Hackathon, Track 2B (Certificate #199).</p></div>
-<div class="cert"><span class="org">Symbiosis Pune (Team Code_ctrl) · Google Student Ambassador Program</span><h3>SIDTM Hackathon&#x27;26 · Google SA Build Night · HealthHack 48</h3><p>Three more participation certificates, Sep-Oct 2026.</p></div>
-							</article>
+/* stats */
+#stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:22px;overflow:hidden;margin-top:64px;width:100%;max-width:760px;backdrop-filter:blur(8px)}
+.stat{background:rgba(12,12,16,.6);padding:24px 14px}
+.stat .num{font-family:'Sora',sans-serif;font-size:clamp(26px,4vw,40px);font-weight:600}
+.stat .num::after{content:'+';color:var(--gold);font-size:.55em;vertical-align:.4em;margin-left:2px}
+.stat .lbl{font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:.18em;color:var(--mut);margin-top:6px}
+@media(max-width:560px){#stats{grid-template-columns:repeat(2,1fr)}}
 
-						<!-- Contact -->
-							<article id="contact">
-								<h2 class="major">Contact</h2>
-								<p>My inbox is always open, whether it's a hackathon team, an internship, or just a good idea at 2 AM.</p>
-								<ul class="actions">
-									<li><a class="button primary" href="mailto:vaneshlok04@gmail.com">Email me</a></li>
-								</ul>
-								<ul class="icons">
-									<li><a href="https://github.com/shlokgit-04" target="_blank" rel="noopener" class="icon brands fa-github"><span class="label">GitHub</span></a></li>
-									<li><a href="https://in.linkedin.com/in/shlok-vane-3031a638b" target="_blank" rel="noopener" class="icon brands fa-linkedin-in"><span class="label">LinkedIn</span></a></li>
-									<li><a href="mailto:vaneshlok04@gmail.com" class="icon solid fa-envelope"><span class="label">Email</span></a></li>
-								</ul>
-							</article>
+/* sections */
+section{padding:110px 0;position:relative;z-index:1}
+.shead{display:flex;align-items:baseline;gap:16px;margin-bottom:52px}
+.shead .no{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--gold);letter-spacing:.24em;white-space:nowrap}
+.shead h2{font-size:clamp(28px,4.4vw,52px);font-weight:600}
+.shead .rule{flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
 
-					</div>
+/* about */
+.aboutgrid{display:grid;grid-template-columns:1.15fr .85fr;gap:64px}
+@media(max-width:860px){.aboutgrid{grid-template-columns:1fr;gap:28px}}
+#about p{color:var(--mut);font-size:17px;line-height:1.85;margin-bottom:20px}
+#about p b{color:var(--txt);font-weight:500}
+.quirks{display:flex;flex-direction:column;gap:12px}
+.quirk{border:1px solid var(--line);border-radius:18px;background:var(--panel);padding:20px 22px;display:flex;gap:14px;align-items:flex-start;transition:.25s}
+.quirk:hover{border-color:rgba(216,178,106,.45);transform:translateX(6px)}
+.quirk .e{font-size:21px}
+.quirk p{margin:0;color:var(--mut);font-size:14.5px;line-height:1.6}
 
-				<!-- Footer -->
-					<footer id="footer">
-						<p class="copyright">&copy; 2026 Shlok Vane. Design: <a href="https://html5up.net">HTML5 UP</a>.</p>
-					</footer>
+/* experience */
+.xprow{display:grid;grid-template-columns:1fr;gap:10px;padding:32px 4px;border-bottom:1px solid var(--line);transition:.25s}
+.xprow:first-child{border-top:1px solid var(--line)}
+.xprow:hover{background:rgba(255,255,255,.02)}
+.xprow .yr{font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--gold);letter-spacing:.1em}
+.xprow h3{font-size:20px;margin-bottom:5px}
+.xprow .org{font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--violet);letter-spacing:.1em}
+.xprow p{color:var(--mut);font-size:14.5px;line-height:1.65;margin-top:8px;max-width:640px}
+@media(min-width:760px){.xprow{grid-template-columns:110px 1fr;gap:24px}}
 
-			</div>
+/* projects */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:36px}
+.fbtn{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.12em;padding:10px 19px;border-radius:100px;border:1px solid var(--line);background:none;color:var(--mut);cursor:pointer;transition:.2s}
+.fbtn.active{background:var(--txt);border-color:var(--txt);color:#0b0b0d;font-weight:600}
+.fbtn:not(.active):hover{border-color:var(--gold);color:var(--gold)}
+#pgrid{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:700px){#pgrid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1080px){#pgrid{grid-template-columns:repeat(3,1fr)}}
+.pcard{border:1px solid var(--line);border-radius:22px;background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.015));padding:28px;display:flex;flex-direction:column;gap:13px;transition:border-color .25s,box-shadow .25s;position:relative;overflow:hidden;transform-style:preserve-3d;will-change:transform}
+.pcard::before{content:'';position:absolute;top:0;left:10%;right:10%;height:1px;background:linear-gradient(90deg,transparent,rgba(216,178,106,.55),transparent);opacity:0;transition:opacity .3s}
+.pcard::after{content:'';position:absolute;inset:0;background:radial-gradient(440px circle at var(--mx,50%) var(--my,0%),rgba(139,124,255,.08),transparent 55%);opacity:0;transition:opacity .3s;pointer-events:none}
+.pcard:hover{border-color:rgba(216,178,106,.4);box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.pcard:hover::before,.pcard:hover::after{opacity:1}
+.pcard .tag{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.18em;color:var(--violet);text-transform:uppercase}
+.pcard h3{font-size:20px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pcard .new{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.14em;background:linear-gradient(90deg,var(--gold),#e9d5a1);color:#171204;padding:3px 10px;border-radius:100px;font-weight:700}
+.pcard .live{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.14em;border:1px solid rgba(216,178,106,.55);color:var(--gold);padding:3px 10px;border-radius:100px}
+.pcard p{color:var(--mut);font-size:14px;line-height:1.7;flex:1}
+.pcard .award{font-family:'JetBrains Mono',monospace;font-size:10.5px;color:var(--gold);border-left:2px solid var(--gold);padding-left:10px;line-height:1.55}
+.pcard .links{display:flex;gap:16px;flex-wrap:wrap}
+.pcard .links a{font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--txt);opacity:.85;padding-bottom:2px;border-bottom:1px solid var(--line);transition:.2s}
+.pcard .links a:hover{opacity:1;color:var(--gold);border-color:var(--gold)}
+.pcard.hide{display:none}
 
-		<!-- BG -->
-			<div id="bg"><div class="inner"></div></div>
+/* skills */
+.marq{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:20px 0;margin-bottom:28px}
+.marq .track{display:inline-flex;gap:40px;padding-right:40px;animation:marq 26s linear infinite;will-change:transform}
+.marq span{font-family:'JetBrains Mono',monospace;font-size:14.5px;color:var(--mut)}
+.marq span i{color:var(--gold);font-style:normal;margin-right:10px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips span{font-family:'JetBrains Mono',monospace;font-size:12px;border:1px solid var(--line);border-radius:100px;padding:10px 18px;color:var(--mut);transition:.2s}
+.chips span:hover{border-color:var(--gold);color:var(--gold)}
+#skills h4{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.24em;color:var(--gold);margin:34px 0 14px;font-weight:500}
 
-		<!-- Scripts -->
-			<script src="assets/js/jquery.min.js"></script>
-			<script src="assets/js/browser.min.js"></script>
-			<script src="assets/js/breakpoints.min.js"></script>
-			<script src="assets/js/util.js"></script>
-			<script src="assets/js/main.js"></script>
+/* tiles */
+.duo{display:grid;grid-template-columns:repeat(auto-fill,minmax(272px,1fr));gap:14px}
+.tile{border:1px solid var(--line);border-radius:20px;background:var(--panel);padding:26px;transition:.25s}
+.tile:hover{border-color:rgba(139,124,255,.45);transform:translateY(-3px)}
+.tile .e{font-size:20px}
+.tile h3{font-size:16.5px;margin:12px 0 6px;line-height:1.35}
+.tile .org{font-family:'JetBrains Mono',monospace;font-size:10.5px;color:var(--violet);letter-spacing:.08em}
+.tile p{color:var(--mut);font-size:13.5px;margin-top:8px;line-height:1.6}
+.tile h5{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.22em;color:var(--gold);margin-bottom:14px;font-weight:500}
 
-	</body>
+/* contact */
+#contact{text-align:center;padding-bottom:130px}
+#contact h2{font-size:clamp(38px,7vw,86px);line-height:1.05;margin-bottom:22px;font-weight:600}
+#contact h2 .serif{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;color:var(--gold)}
+#contact p{color:var(--mut);max-width:520px;margin:0 auto 38px;font-size:16px;line-height:1.75}
+.socials{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+#contact .mail{margin-top:36px;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.12em;color:var(--mut)}
+footer{border-top:1px solid var(--line);padding:28px 24px;display:flex;justify-content:center;gap:24px;flex-wrap:wrap;font-family:'JetBrains Mono',monospace;font-size:10.5px;color:var(--mut);letter-spacing:.14em}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(24px)}
+.reveal.in{opacity:1;transform:none;transition:opacity .8s cubic-bezier(.2,.6,.2,1),transform .8s cubic-bezier(.2,.6,.2,1)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
+</head>
+<body>
+<div id="orb1"></div><div id="orb2"></div><div id="grain"></div><div id="sprog"></div>
+<div id="loader"><div class="half t"></div><div class="half b"></div><div class="lcenter"><div class="pct" id="lcount">0%</div><div class="bar"><i></i></div><span>SHLOK VANE · PORTFOLIO</span></div></div>
+<nav>
+  <a class="logo" href="#home"><b>shlok</b>.vane</a>
+  <div class="navlinks" id="navlinks">
+    <a href="#about">ABOUT</a><a href="#experience">EXPERIENCE</a><a href="#projects">PROJECTS</a><a href="#hackathons">HACKATHONS</a><a href="#contact">CONTACT</a>
+  </div>
+  <button id="burger" aria-label="menu">☰</button>
+</nav>
+
+<section id="home">
+  <div id="stage"><div id="sphere"></div></div>
+  <span class="badge"><span class="dot"></span>OPEN TO INTERNSHIPS · PUNE, IN</span>
+  <h1 id="heroTitle">Hello, world.<br>I'm <span class="serif">Shlok Vane</span>.</h1>
+  <p class="sub">Building things with code, one hackathon at a time. Software engineering intern at <b>Nurofin</b>, fintech + AI, based in Pune, India.</p>
+  <div class="cta-row"><a class="btn solid" href="#projects">SEE MY WORK</a><a class="btn ghost" href="#contact">GET IN TOUCH</a></div>
+  <div class="chipmarq"><div class="track"><span><i>◆</i>Pulso</span><span><i>◆</i>ProofLoom</span><span><i>◆</i>DoubtSetu</span><span><i>◆</i>ShardGate</span><span><i>◆</i>FocusBoard</span><span><i>◆</i>StreakForge</span><span><i>◆</i>SkinLens</span><span><i>◆</i>MedGate</span><span><i>◆</i>Samajh</span><span><i>◆</i>Gatekeeper</span><span><i>◆</i>PhytoBridge</span><span><i>◆</i>SplitKey</span><span><i>◆</i>JASS AI</span><span><i>◆</i>LLM Gateway</span><span><i>◆</i>RAG Pipeline</span><span><i>◆</i>Agent Flow</span><span><i>◆</i>Pulso</span><span><i>◆</i>ProofLoom</span><span><i>◆</i>DoubtSetu</span><span><i>◆</i>ShardGate</span><span><i>◆</i>FocusBoard</span><span><i>◆</i>StreakForge</span><span><i>◆</i>SkinLens</span><span><i>◆</i>MedGate</span><span><i>◆</i>Samajh</span><span><i>◆</i>Gatekeeper</span><span><i>◆</i>PhytoBridge</span><span><i>◆</i>SplitKey</span><span><i>◆</i>JASS AI</span><span><i>◆</i>LLM Gateway</span><span><i>◆</i>RAG Pipeline</span><span><i>◆</i>Agent Flow</span></div></div>
+  <div id="stats">
+    <div class="stat"><div class="num" data-target="44">0</div><div class="lbl">HACKATHONS ENTERED</div></div>
+    <div class="stat"><div class="num" data-target="23">0</div><div class="lbl">PROJECTS SHIPPED</div></div>
+    <div class="stat"><div class="num" data-target="16">0</div><div class="lbl">CERTIFICATES</div></div>
+    <div class="stat"><div class="num" data-target="1">0</div><div class="lbl">LEADERSHIP ROLE</div></div>
+  </div>
+  <div class="scrollcue">SCROLL ↓</div>
+</section>
+
+<section id="about"><div class="wrap">
+  <div class="shead reveal"><span class="no">01 / WHO I AM</span><h2>About me</h2><div class="rule"></div></div>
+  <div class="aboutgrid">
+    <div class="reveal">
+      <p>I'm a college student at <b>Cusrow Wadia Institute of Technology, Pune</b>, currently interning as a <b>Software Engineering Intern at Nurofin</b>, a fintech + AI company, and serving as <b>Secretary at YUKTI</b>, driving organizational initiatives on campus.</p>
+      <p>My happy place is the intersection of <b>AI and cybersecurity</b>: I learn by building real projects and by competing. Between hackathons, CTFs and shipping side projects, I'm usually exploring how things break and how to build them better.</p>
+    </div>
+    <div class="quirks">
+      <div class="quirk reveal"><span class="e">🧠</span><p>Teaches himself AI tooling and agentic workflows faster than his laptop can compile</p></div>
+      <div class="quirk reveal d1"><span class="e">🛡️</span><p>Cybersecurity curious: CTFs, network scanning, and asking "wait, is this safe?"</p></div>
+      <div class="quirk reveal d2"><span class="e">🍵</span><p>Fueled by chai and deadlines</p></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="experience"><div class="wrap">
+  <div class="shead reveal"><span class="no">02 / WHERE I'VE BEEN</span><h2>Experience &amp; leadership</h2><div class="rule"></div></div>
+  <div class="rows">
+    <div class="xprow reveal"><span class="yr">2026</span><div><h3>Software Engineering Intern</h3><div class="org">NUROFIN · FINTECH + AI</div><p>Engineered software in a fintech-AI environment, sharpening full-stack and problem-solving skills. Completed the internship in 2026 with a certificate.</p></div><span></span></div>
+    <div class="xprow reveal d1"><span class="yr">2026</span><div><h3>Secretary</h3><div class="org">YUKTI</div><p>Contributing to organizational initiatives, coordinating events and leading from the front on campus.</p></div><span></span></div>
+    <div class="xprow reveal d2"><span class="yr">PRESENT</span><div><h3>SY Diploma Student</h3><div class="org">CUSROW WADIA INSTITUTE OF TECHNOLOGY, PUNE</div><p>Second-year diploma (polytechnic) student, running on hackathons, side projects and an unreasonable amount of curiosity.</p></div><span></span></div>
+  </div>
+</div></section>
+
+<section id="projects"><div class="wrap">
+  <div class="shead reveal"><span class="no">03 / WHAT I'VE BUILT</span><h2>Featured projects</h2><div class="rule"></div></div>
+  <div class="filters reveal">
+    <button class="fbtn active" data-f="all">ALL</button>
+    <button class="fbtn" data-f="ai">AI</button>
+    <button class="fbtn" data-f="security">SECURITY</button>
+    <button class="fbtn" data-f="web">WEB &amp; APPS</button>
+    <button class="fbtn" data-f="engineering">ENGINEERING</button>
+  </div>
+  <div id="pgrid"><article class="pcard reveal" data-cat="ai"><div class="tag">AI · infrastructure</div><h3>LLM Gateway <span class="new">NEW</span></h3><p>A self-hosted LLM gateway: per-team budgets in SQLite, token-bucket rate limits, automatic failover across openai, anthropic and ollama, Prometheus metrics and Grafana dashboards. FastAPI + Docker.</p><div class="links"><a href="https://github.com/shlokgit-04/llm-gateway" target="_blank" rel="noopener">Code →</a></div></article>
+<article class="pcard reveal" data-cat="ai"><div class="tag">AI · retrieval</div><h3>RAG Pipeline <span class="new">NEW</span></h3><p>Hybrid retrieval pipeline: BM25 + dense embeddings fused with reciprocal rank fusion, citations on every answer, pluggable Chroma/Qdrant backends and hit@5 / MRR eval harness.</p><div class="links"><a href="https://github.com/shlokgit-04/rag-pipeline" target="_blank" rel="noopener">Code →</a></div></article>
+<article class="pcard reveal" data-cat="ai"><div class="tag">AI · multi-agent</div><h3>Agent Workflow <span class="new">NEW</span></h3><p>LangGraph multi-agent supervisor: planner, worker and reviewer agents with SQLite + Chroma memory, step retries, and a human-escalation path that parks a run and resumes on approval.</p><div class="links"><a href="https://github.com/shlokgit-04/agent-workflow" target="_blank" rel="noopener">Code →</a></div></article>
+<article class="pcard reveal" data-cat="web"><div class="tag">Health tech · signal processing</div><h3>Pulso <span class="live">LIVE</span></h3><p>Optical heart-rate and wellness telemetry from your phone camera: fingertip PPG with flashlight, face rPPG, a real DSP pipeline (Butterworth bandpass, FFT), live waveform, HRV and daily PDF/CSV reports. React, TypeScript, Tailwind, Clerk, Supabase.</p><div class="links"><a href="https://shlok.is-a.dev/pulso/" target="_blank" rel="noopener">Live app →</a><a href="https://github.com/shlokgit-04/pulso" target="_blank" rel="noopener">Code →</a></div></article>
+<article class="pcard reveal" data-cat="ai security"><div class="tag">RAG · LangGraph · blockchain</div><h3>ProofLoom <span class="live">LIVE</span></h3><p>Retrieval-augmented Q&amp;A over your own documents, built on LangChain + LangGraph, with every answer anchored to a tamper-evident hash-chained ledger anyone can verify endpoint-by-endpoint.</p><div class="links"><a href="https://proofloom.onrender.com" target="_blank" rel="noopener">Live app →</a><a href="https://github.com/shlokgit-04/proofloom" target="_blank" rel="noopener">Code →</a></div></article>
+<article class="pcard reveal" data-cat="ai"><div class="tag">AI · education</div><h3>DoubtSetu <span class="live">LIVE</span></h3><p>Snap your doubt, get the concept: an AI tutor for class 6-12 that explains school questions step by step in Marathi, Hindi or English, then quizzes you on the same topic.</p><div class="links"><a href="https://doubtsetu-xm13.onrender.com" target="_blank" rel="noopener">Live app →</a><a href="https://github.com/shlokgit-04/doubtsetu" target="_blank" rel="noopener">Code →</a></div></article>
+<article class="pcard reveal" data-cat="ai security"><div class="tag">AI · security</div><h3>ShardGate <span class="live">LIVE</span></h3><p>A privacy-first AI document assistant: documents encrypted with AES-256-GCM and the key shattered with Shamir&#x27;s Secret Sharing, so the master key never exists whole at rest.</p><div class="links"><a href="https://shardgate-1.onrender.com" target="_blank" rel="noopener">Live app →</a><a href="https://github.com/shlokgit-04/ShardGate" target="_blank" rel="noopener">Code →</a></div></article>
+<article class="pcard reveal" data-cat="web"><div class="tag">WebXR · Meta VR Start</div><h3>FocusBoard VR <span class="live">LIVE</span></h3><p>A hands-first seated focus desk in VR, built with the Immersive Web SDK: grab your tools, dim the room and run focus sessions right in the browser.</p><div class="links"><a href="https://shlok.is-a.dev/focusboard-vr/" target="_blank" rel="noopener">Live app →</a><a href="https://github.com/shlokgit-04/focusboard-vr" target="_blank" rel="noopener">Code →</a></div></article>
+<article class="pcard reveal" data-cat="web"><div class="tag">PWA · DSA</div><h3>StreakForge <span class="live">LIVE</span></h3><p>An offline-first streak companion for the LeetCode grind: daily rotating problem plan, GitHub-style heat grid and spaced-repetition revision. No backend, no accounts.</p><div class="links"><a href="https://shlok.is-a.dev/streakforge/" target="_blank" rel="noopener">Live app →</a><a href="https://github.com/shlokgit-04/streakforge" target="_blank" rel="noopener">Code →</a></div></article>
+<article class="pcard reveal" data-cat="ai"><div class="tag">AI · computer vision</div><h3>SkinLens <span class="live">LIVE</span></h3><p>AI skin analysis from your webcam via YouCam&#x27;s Skin Analysis API: one selfie, eight HD skin-concern scores and detection masks overlaid in a tap.</p><div class="links"><a href="https://skinlens-awqb.onrender.com" target="_blank" rel="noopener">Live app →</a><a href="https://github.com/shlokgit-04/skinlens" target="_blank" rel="noopener">Code →</a></div></article>
+<article class="pcard reveal" data-cat="ai"><div class="tag">AI · healthcare safety</div><h3>MedGate Sentinel <span class="live">LIVE</span></h3><p>A human-in-the-loop safety gate for clinical AI agents: review queue, untrusted-text evidence quoted verbatim, audit log. Built for Orcathon 2026.</p><div class="links"><a href="https://shlok.is-a.dev/medgate-sentinel/" target="_blank" rel="noopener">Live app →</a><a href="https://medgate-sentinel.onrender.com" target="_blank" rel="noopener">API →</a><a href="https://github.com/shlokgit-04/medgate-sentinel" target="_blank" rel="noopener">Code →</a><a href="https://vimeo.com/1239189879" target="_blank" rel="noopener">Demo →</a></div></article>
+<article class="pcard reveal" data-cat="ai"><div class="tag">AI · for India</div><h3>Samajh <span class="live">LIVE</span></h3><p>Plain-language explanations for Indian paperwork and government forms, powered by Gemma, so forms stop being a puzzle.</p><div class="links"><a href="https://samajh-dl23.onrender.com" target="_blank" rel="noopener">Live app →</a><a href="https://github.com/shlokgit-04/samajh" target="_blank" rel="noopener">Code →</a></div></article>
+<article class="pcard reveal" data-cat="ai security"><div class="tag">LLM security · AWS</div><h3>Prompt-Injection Gatekeeper <span class="live">LIVE</span></h3><p>A security layer that screens an AI agent&#x27;s tool calls before they execute, so injected instructions can&#x27;t hijack the agent (AWS Agent Experience Hackathon).</p><div class="links"><a href="https://shlok.is-a.dev/prompt-injection-gatekeeper/" target="_blank" rel="noopener">Live app →</a><a href="https://prompt-injection-gatekeeper.onrender.com" target="_blank" rel="noopener">API →</a><a href="https://github.com/shlokgit-04/prompt-injection-gatekeeper" target="_blank" rel="noopener">Code →</a></div></article>
+<article class="pcard reveal" data-cat="ai"><div class="tag">AI · research</div><h3>PhytoBridge <span class="live">LIVE</span></h3><p>An evidence explorer bridging traditional medicinal plant knowledge to phytochemical data and PubMed literature (EthnoHack 2026).</p><div class="links"><a href="https://phytobridge.onrender.com" target="_blank" rel="noopener">Live app →</a><a href="https://github.com/shlokgit-04/phytobridge" target="_blank" rel="noopener">Code →</a></div></article>
+<article class="pcard reveal" data-cat="security"><div class="tag">UI/UX · policy engine</div><h3>Gate Console <span class="live">LIVE</span></h3><p>A trust review dashboard for AI agents with a real deterministic policy engine behind it, built for Arbiter Hacks.</p><div class="links"><a href="https://gate-console.onrender.com" target="_blank" rel="noopener">Live app →</a><a href="https://github.com/shlokgit-04/gate-console" target="_blank" rel="noopener">Code →</a><a href="https://github.com/shlokgit-04/gate-console-policy-engine" target="_blank" rel="noopener">Policy engine →</a></div></article>
+<article class="pcard reveal" data-cat="security"><div class="tag">Cryptography</div><h3>SplitKey <span class="live">LIVE</span></h3><p>Shamir 3-of-5 key custody for private AI agents: a key split into five shards, any three needed to recover it.</p><div class="links"><a href="https://splitkey-1.onrender.com" target="_blank" rel="noopener">Live app →</a><a href="https://github.com/shlokgit-04/splitkey" target="_blank" rel="noopener">Code →</a></div></article>
+<article class="pcard reveal" data-cat="ai"><div class="tag">AI · healthcare safety</div><h3>MedGate <span class="live">LIVE</span></h3><p>A clinical action review console: the human side of a healthcare AI agent&#x27;s safety gate. Review queue, evidence view, audit log and plain-language policy knobs (Orcathon 2026).</p><div class="award">UnivaBio hackathon: TOP 100 PROJECTS (932 entries, $40,000 prize pool)</div><div class="links"><a href="https://shlok.is-a.dev/medgate/" target="_blank" rel="noopener">Live app →</a><a href="https://medgate-z2b1.onrender.com" target="_blank" rel="noopener">API →</a><a href="https://github.com/shlokgit-04/medgate" target="_blank" rel="noopener">Code →</a></div></article>
+<article class="pcard reveal" data-cat="ai"><div class="tag">AI · personal engine</div><h3>AOS Engine <span class="live">LIVE</span></h3><p>An AI operating-system-style personal engine: one layer that plans, remembers and acts across your daily tools. Python / TypeScript.</p><div class="links"><a href="https://aos-engine-0un8.onrender.com" target="_blank" rel="noopener">Live app →</a><a href="https://github.com/shlokgit-04/AOS_engine" target="_blank" rel="noopener">Code →</a></div></article>
+<article class="pcard reveal" data-cat="web"><div class="tag">Full-stack · OCR</div><h3>OMR Checker <span class="live">LIVE</span></h3><p>A web app that grades OMR answer sheets automatically. Express backend with a Vite + React frontend; scan, upload and get results in seconds instead of evenings with a red pen.</p><div class="links"><a href="https://omr.shlok.runs-on.dev" target="_blank" rel="noopener">Live demo →</a><a href="https://github.com/shlokgit-04/omr-" target="_blank" rel="noopener">Code →</a></div></article>
+<article class="pcard reveal" data-cat="web"><div class="tag">Full-stack · internship</div><h3>Vendor Payment System <span class="live">LIVE</span></h3><p>A vendor payment workflow built and tested during my software engineering internship at Nurofin.</p><div class="links"><a href="https://github.com/shlokgit-04/vendor-payment-system" target="_blank" rel="noopener">Code →</a></div></article>
+<article class="pcard reveal" data-cat="web"><div class="tag">Productivity</div><h3>Revision Radar <span class="live">LIVE</span></h3><p>A backwards exam-revision planner: plans from the exam date and re-cuts itself when you slip.</p><div class="links"><a href="https://revision-radar.shlok.runs-on.dev" target="_blank" rel="noopener">Live app →</a><a href="https://github.com/shlokgit-04/revision-radar" target="_blank" rel="noopener">Code →</a></div></article>
+<article class="pcard reveal" data-cat="ai"><div class="tag">AI · personal assistant</div><h3>JASS AI <span class="live">LIVE</span></h3><p>A personal AI assistant web app: real accounts, per-user task lists, zero-cost AI chat with a server-enforced free-model selector, saved chat history, export and delete-account.</p><div class="links"><a href="https://jass-ai.onrender.com" target="_blank" rel="noopener">Live app →</a><a href="https://github.com/shlokgit-04/JASS-AI" target="_blank" rel="noopener">Code →</a></div></article>
+<article class="pcard reveal" data-cat="engineering"><div class="tag">Engineering</div><h3>SelfLeveling OS Project <span class="live">LIVE</span></h3><p>An end-to-end documented engineering project on automatic self-leveling behavior, from problem statement to working system.</p><div class="links"><a href="https://github.com/shlokgit-04" target="_blank" rel="noopener">Docs on GitHub →</a></div></article>
+<article class="pcard reveal" data-cat="engineering"><div class="tag">Rapid prototyping</div><h3>Hackathon Builds <span class="live">LIVE</span></h3><p>Rapid prototypes built across 40+ hackathons on Devpost: ideas to working demos in 24 to 48 hours, sometimes running on adrenaline alone.</p><div class="links"><a href="#hackathons">See the lineup →</a></div></article></div>
+</div></section>
+
+<section id="skills"><div class="wrap">
+  <div class="shead reveal"><span class="no">04 / TOOLS OF THE TRADE</span><h2>Skills &amp; stack</h2><div class="rule"></div></div>
+  <div class="marq"><div class="track"><span><i>//</i>JavaScript</span><span><i>//</i>TypeScript</span><span><i>//</i>React</span><span><i>//</i>Node.js</span><span><i>//</i>Express</span><span><i>//</i>Python</span><span><i>//</i>HTML</span><span><i>//</i>CSS</span><span><i>//</i>Git</span><span><i>//</i>MongoDB</span><span><i>//</i>REST APIs</span><span><i>//</i>Vite</span><span><i>//</i>JavaScript</span><span><i>//</i>TypeScript</span><span><i>//</i>React</span><span><i>//</i>Node.js</span><span><i>//</i>Express</span><span><i>//</i>Python</span><span><i>//</i>HTML</span><span><i>//</i>CSS</span><span><i>//</i>Git</span><span><i>//</i>MongoDB</span><span><i>//</i>REST APIs</span><span><i>//</i>Vite</span></div></div>
+  <h4 class="reveal">ALSO IN THE TOOLBOX</h4>
+  <div class="chips reveal d1"><span>AI / ML tools</span><span>Prompt Engineering</span><span>Linux</span><span>Nmap</span><span>Network Scanning</span><span>Cybersecurity Fundamentals</span><span>CTF</span><span>AI / ML tools</span><span>Prompt Engineering</span><span>Linux</span><span>Nmap</span><span>Network Scanning</span><span>Cybersecurity Fundamentals</span><span>CTF</span></div>
+</div></section>
+
+<section id="hackathons"><div class="wrap">
+  <div class="shead reveal"><span class="no">05 / BATTLEGROUNDS</span><h2>Hackathon lineup</h2><div class="rule"></div></div>
+  <div class="duo">
+    <div class="tile reveal"><span class="e">⚔️</span><h3>Codegeist 2026</h3><p>Atlassian's $120k challenge. Registered, building now.</p></div>
+    <div class="tile reveal d1"><span class="e">🏆</span><h3>Next Byte Hacks V5</h3><p>StreakForge submitted ahead of the deadline.</p></div>
+    <div class="tile reveal d2"><span class="e">🌿</span><h3>EthnoHack 2026</h3><p>PhytoBridge submitted; shortlist pending.</p></div>
+    <div class="tile reveal d3"><span class="e">🦩</span><h3>Orcathon</h3><p>MedGate Sentinel shipped with a demo video.</p></div>
+    <div class="tile reveal"><span class="e">🎓</span><h3>STEM2Connect AI</h3><p>DoubtSetu registered; demo day Nov 24.</p></div>
+    <div class="tile reveal d1"><span class="e">🏙️</span><h3>NexHack 2.0</h3><p>Shortlisted; 24-hour offline round at Panipat, Nov 24-25.</p></div>
+  </div>
+</div></section>
+
+<section id="certs"><div class="wrap">
+  <div class="shead reveal"><span class="no">06 / RECEIPTS</span><h2>Certifications</h2><div class="rule"></div></div>
+  <div class="duo">
+    <div class="tile reveal"><h5>FORMAL</h5><span class="e">🛡️</span><h3>IdentityShield Summit '26 Certificate</h3><div class="org">miniOrange · Issued Jan 2026</div><p>IAM and identity security summit certification.</p></div>
+    <div class="tile reveal d1"><h5>FORMAL</h5><span class="e">✨</span><h3>Gemini Certification for Students (K12)</h3><div class="org">Google · Issued Feb 2026</div><p>Working with Google's Gemini AI tools, formally certified.</p></div>
+    <div class="tile reveal"><h5>HACKATHON PARTICIPATION</h5><span class="e">🤖</span><h3>Product Space: Agentic AI + AI Product Hackathon</h3><div class="org">2 certificates · Nov 2026</div><p>Participation certificates for both Product Space hackathons (team vaneshlok04).</p></div>
+    <div class="tile reveal d1"><h5>HACKATHON PARTICIPATION</h5><span class="e">🛡️</span><h3>Kritical Hacks 2026 + HackIIITD, ESYA'26</h3><div class="org">IGDTUW Delhi · IIIT Delhi · Team Techneex</div><p>Two inter-college hackathon participation certificates.</p></div>
+    <div class="tile reveal"><h5>HACKATHON PARTICIPATION</h5><span class="e">⚡</span><h3>AFFECIO HACKS '26 · WhyCode.4u · Orcathon</h3><div class="org">Affecio · Why Code · DevHarbour</div><p>Three participation certificates across community hackathons.</p></div>
+    <div class="tile reveal d1"><h5>HACKATHON PARTICIPATION</h5><span class="e">🌪️</span><h3>Neural Storm 2026 + Omnirush Agentic Buildathon</h3><div class="org">JNTUH Hyderabad · Omnirush</div><p>Participation certificates from both agentic-AI builds.</p></div>
+    <div class="tile reveal"><h5>HACKATHON PARTICIPATION</h5><span class="e">🌐</span><h3>Build 2026 × ByteAsk (YC F26) + Hack Apertus</h3><div class="org">Hackyard · aiLights Association, Switzerland</div><p>Open-source challenge certificate plus Hack Apertus Online Hackathon, Track 2B (Certificate #199).</p></div>
+    <div class="tile reveal d1"><h5>HACKATHON PARTICIPATION</h5><span class="e">🎓</span><h3>SIDTM Hackathon'26 · Google SA Build Night · HealthHack 48</h3><div class="org">Symbiosis Pune (Team Code_ctrl) · Google Student Ambassador Program</div><p>Three more participation certificates, Sep-Oct 2026.</p></div>
+  </div>
+</div></section>
+
+<section id="contact"><div class="wrap">
+  <div class="shead reveal" style="justify-content:center"><span class="no">07 / SAY HI</span></div>
+  <h2 id="contactTitle" class="reveal">Let's build something<br><span class="serif">together.</span></h2>
+  <p class="reveal d1">My inbox is always open, whether it's a hackathon team, an internship, or just a good idea at 2 AM.</p>
+  <div class="socials reveal d2">
+    <a class="btn solid" href="mailto:vaneshlok04@gmail.com">EMAIL ME</a>
+    <a class="btn ghost" href="https://in.linkedin.com/in/shlok-vane-3031a638b" target="_blank" rel="noopener">LINKEDIN</a>
+    <a class="btn ghost" href="https://github.com/shlokgit-04" target="_blank" rel="noopener">GITHUB</a>
+  </div>
+  <div class="mail reveal d3">vaneshlok04@gmail.com</div>
+</div></section>
+
+<footer><span>© 2026 SHLOK VANE</span><span>BUILT WITH LOTS OF CHAI AND CODE</span></footer>
+<div id="cursor"></div><div id="cursorRing"></div>
+
+<script>
+(function(){
+"use strict";
+var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+var hasGsap=!!(window.gsap&&window.ScrollTrigger);
+if(hasGsap&&!rm)gsap.registerPlugin(ScrollTrigger);
+
+/* ---- sphere (3d chip cloud) ---- */
+var sphere=document.getElementById('sphere');
+var names=['Pulso', 'ProofLoom', 'DoubtSetu', 'ShardGate', 'FocusBoard', 'StreakForge', 'SkinLens', 'MedGate', 'Samajh', 'Gatekeeper', 'PhytoBridge', 'SplitKey', 'JASS AI', 'LLM Gateway', 'RAG Pipeline', 'Agent Flow'];
+var N=names.length,R=300,yaw=0,pitch=-8,drag=null,moved=0;
+var GA=Math.PI*(3-Math.sqrt(5));
+names.forEach(function(n,i){
+  var el=document.createElement('div');el.className='chip';el.innerHTML='<i></i>'+n;
+  el.addEventListener('click',function(){if(moved<6){goTo('#projects')}});
+  sphere.appendChild(el);
+  var y=1-(i/(N-1))*2, r=Math.sqrt(Math.max(0,1-y*y)), th=GA*i;
+  el._p=[Math.cos(th)*r, y, Math.sin(th)*r];
+});
+var chips=[].slice.call(sphere.children);
+var cy=Math.cos(pitch*Math.PI/180), sy=Math.sin(pitch*Math.PI/180);
+function layout(){R=Math.max(150,Math.min(innerWidth*.15,320))}
+function paint(){
+  var a=yaw*Math.PI/180,cA=Math.cos(a),sA=Math.sin(a);
+  for(var i=0;i<chips.length;i++){
+    var p=chips[i]._p, x=(p[0]*cA-p[2]*sA)*R, z=p[0]*sA+p[2]*cA;
+    var y2=(p[1]*cy-z*sy)*R, z2=p[1]*sy+z*cy;
+    var d=(z2+R)/(2*R);
+    chips[i].style.transform='translate3d('+x.toFixed(1)+'px,'+y2.toFixed(1)+'px,'+z2.toFixed(1)+'px) rotateY('+(-yaw)+'deg) rotateX('+(-pitch)+'deg)';
+    chips[i].style.opacity=(.25+.75*d).toFixed(2);
+  }
+}
+function frame(){if(!drag)yaw+=.07;paint();requestAnimationFrame(frame)}
+function goTo(h){var t=document.querySelector(h);if(!t)return;if(lenis)lenis.scrollTo(t,{offset:-90});else t.scrollIntoView({behavior:rm?'auto':'smooth'})}
+document.getElementById('home').addEventListener('pointerdown',function(e){
+  if(!fine||e.target.closest('a,button,.stat'))return;
+  drag={x:e.clientX,y:e.clientY,y0:yaw,p0:pitch};moved=0;
+});
+addEventListener('pointermove',function(e){
+  if(!drag)return;
+  var dx=e.clientX-drag.x,dy=e.clientY-drag.y;moved=Math.max(moved,Math.abs(dx)+Math.abs(dy));
+  yaw=drag.y0+dx*.3;pitch=Math.max(-55,Math.min(55,drag.p0-dy*.2));
+  cy=Math.cos(pitch*Math.PI/180);sy=Math.sin(pitch*Math.PI/180);
+});
+addEventListener('pointerup',function(){drag=null});
+addEventListener('resize',layout);layout();
+if(!rm)frame();else paint();
+
+/* ---- smooth scroll (lenis) ---- */
+var lenis=null;
+if(window.Lenis&&!rm){
+  lenis=new Lenis({duration:1.15,smoothWheel:true});
+  lenis.on('scroll',function(e){
+    if(hasGsap)ScrollTrigger.update();
+    yaw+=Math.min(Math.abs(e.velocity)*.02,1.2);
+  });
+  function raf(t){lenis.raf(t);requestAnimationFrame(raf)}requestAnimationFrame(raf);
+}
+document.querySelectorAll('a[href^="#"]').forEach(function(a){
+  a.addEventListener('click',function(ev){
+    var id=a.getAttribute('href');if(id.length<2)return;
+    var t=document.querySelector(id);if(!t)return;
+    ev.preventDefault();goTo(id);
+    var nl=document.getElementById('navlinks');if(nl)nl.classList.remove('open');
+  });
+});
+
+/* ---- intro + scroll animations ---- */
+function splitChars(el){
+  Array.prototype.slice.call(el.childNodes).forEach(function(n){
+    if(n.nodeType===3){var frag=document.createDocumentFragment();n.textContent.split('').forEach(function(c){var s=document.createElement('span');s.className='ch';s.textContent=c===' '?'\u00A0':c;frag.appendChild(s)});n.parentNode.replaceChild(frag,n)}
+    else if(n.nodeType===1&&n.tagName!=='BR'){splitChars(n)}
+  });
+}
+var cnt={v:0},lcount=document.getElementById('lcount');
+
+if(hasGsap&&!rm){
+  /* loader: counter + curtain wipe, then hero intro */
+  splitChars(document.getElementById('heroTitle'));
+  var tl=gsap.timeline();
+  tl.to(cnt,{v:100,duration:1.4,ease:'power2.inOut',onUpdate:function(){lcount.textContent=Math.round(cnt.v)+'%'}})
+    .to('#loader .lcenter',{opacity:0,duration:.25})
+    .to('#loader .half.t',{yPercent:-101,duration:.9,ease:'power4.inOut'},'-=.05')
+    .to('#loader .half.b',{yPercent:101,duration:.9,ease:'power4.inOut'},'<')
+    .set('#loader',{display:'none'})
+    .from('#home .badge',{y:-18,opacity:0,duration:.6,ease:'power3.out'},'-=.35')
+    .from('#home h1 .ch',{yPercent:115,opacity:0,stagger:.02,duration:.85,ease:'power4.out'},'-=.3')
+    .from('#home .sub',{y:22,opacity:0,duration:.7,ease:'power3.out'},'-=.45')
+    .from('#home .cta-row .btn',{y:22,opacity:0,stagger:.09,duration:.55,ease:'power3.out'},'-=.45')
+    .from('#home .chipmarq',{opacity:0,duration:.6},'-=.3')
+    .from('#stats .stat',{y:30,opacity:0,stagger:.08,duration:.6,ease:'power3.out'},'-=.4')
+    .from('.scrollcue',{opacity:0,duration:.5},'-=.2');
+  var done=false;
+  tl.eventCallback('onComplete',function(){done=true});
+  setTimeout(function(){if(!done){done=true;tl.progress(1);document.getElementById('loader').style.display='none'}},3000);
+
+  /* progress bar */
+  gsap.to('#sprog',{scaleX:1,ease:'none',scrollTrigger:{start:0,end:'max',scrub:.3}});
+
+  /* section headers: text clip reveal */
+  gsap.utils.toArray('.shead').forEach(function(sh){
+    var h2=sh.querySelector('h2');
+    gsap.from(sh,{y:36,opacity:0,duration:.9,ease:'power3.out',scrollTrigger:{trigger:sh,start:'top 86%'}});
+    if(h2)gsap.from(h2,{clipPath:'inset(0 100% 0 0)',duration:1.1,ease:'power4.out',delay:.1,scrollTrigger:{trigger:sh,start:'top 86%'}});
+  });
+
+  /* generic reveals */
+  gsap.utils.toArray('.reveal').forEach(function(el){
+    if(el.closest('#home'))return;
+    gsap.fromTo(el,{y:44,opacity:0},{y:0,opacity:1,duration:.9,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 90%'}});
+  });
+
+  /* project cards: staggered 3d flip-in */
+  ScrollTrigger.batch('#pgrid .pcard',{start:'top 94%',once:true,onEnter:function(els){
+    gsap.fromTo(els,{y:70,opacity:0,rotateX:-10,transformPerspective:900},{y:0,opacity:1,rotateX:0,duration:.85,stagger:.08,ease:'power3.out'});
+  }});
+
+  /* contact headline parallax */
+  gsap.to('#contactTitle',{yPercent:-14,ease:'none',scrollTrigger:{trigger:'#contact',start:'top bottom',end:'bottom top',scrub:true}});
+}else{
+  /* fallback: no gsap / reduced motion */
+  document.getElementById('loader').style.display='none';
+  splitChars(document.getElementById('heroTitle'));
+  var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}})},{threshold:.08});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+}
+
+/* counters (both paths) */
+var cio=new IntersectionObserver(function(es){es.forEach(function(en){
+  if(!en.isIntersecting)return;cio.unobserve(en.target);
+  var el=en.target,t=+el.dataset.target,steps=rm?1:40,k=0;
+  var iv=setInterval(function(){k++;el.textContent=Math.round(t*k/steps);if(k>=steps)clearInterval(iv)},rm?1:26);
+})},{threshold:.4});
+document.querySelectorAll('.num').forEach(function(el){cio.observe(el)});
+
+/* filters */
+var fb=document.querySelectorAll('.fbtn'),pc=document.querySelectorAll('.pcard');
+fb.forEach(function(b){b.addEventListener('click',function(){
+  fb.forEach(function(x){x.classList.remove('active')});b.classList.add('active');
+  var f=b.dataset.f;
+  pc.forEach(function(c){var show=f==='all'||(' '+c.dataset.cat+' ').indexOf(' '+f+' ')>-1;c.classList.toggle('hide',!show)});
+})});
+
+/* pointer fx (desktop only) */
+if(fine&&!rm){
+  /* magnetic buttons */
+  document.querySelectorAll('.btn').forEach(function(b){
+    b.addEventListener('mousemove',function(e){
+      var r=b.getBoundingClientRect();
+      if(window.gsap)gsap.to(b,{x:(e.clientX-r.left-r.width/2)*.32,y:(e.clientY-r.top-r.height/2)*.32,duration:.35});
+    });
+    b.addEventListener('mouseleave',function(){if(window.gsap)gsap.to(b,{x:0,y:0,duration:.55,ease:'elastic.out(1,.4)'})});
+  });
+  /* card tilt + glow follow */
+  document.querySelectorAll('.pcard').forEach(function(c){
+    c.addEventListener('pointermove',function(e){
+      var r=c.getBoundingClientRect(),px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;
+      c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px');
+      if(window.gsap)gsap.to(c,{rotateY:(px-.5)*7,rotateX:-(py-.5)*7,transformPerspective:900,duration:.4});
+    });
+    c.addEventListener('mouseleave',function(){if(window.gsap)gsap.to(c,{rotateX:0,rotateY:0,duration:.6,ease:'power3.out'})});
+  });
+  /* custom cursor */
+  var dot=document.getElementById('cursor'),ring=document.getElementById('cursorRing');
+  var mx=innerWidth/2,my=innerHeight/2,rx=mx,ry=my;
+  addEventListener('mousemove',function(e){
+    mx=e.clientX;my=e.clientY;
+    dot.style.transform='translate('+(mx-3)+'px,'+(my-3)+'px)';
+  });
+  (function loop(){rx+=(mx-rx)*.16;ry+=(my-ry)*.16;ring.style.transform='translate('+(rx-18)+'px,'+(ry-18)+'px)';requestAnimationFrame(loop)})();
+  document.addEventListener('mouseover',function(e){if(e.target.closest('a,button,.pcard,.chip'))ring.classList.add('big')});
+  document.addEventListener('mouseout',function(e){if(e.target.closest('a,button,.pcard,.chip'))ring.classList.remove('big')});
+}
+
+/* mobile burger */
+var nl=document.getElementById('navlinks');
+document.getElementById('burger').onclick=function(){nl.classList.toggle('open')};
+})();
+</script>
+</body>
 </html>
