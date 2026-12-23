@@ -426,6 +426,9 @@ if(hasGsap&&!rm){
     .from('#home .chipmarq',{opacity:0,duration:.6},'-=.3')
     .from('#stats .stat',{y:30,opacity:0,stagger:.08,duration:.6,ease:'power3.out'},'-=.4')
     .from('.scrollcue',{opacity:0,duration:.5},'-=.2');
+  var done=false;
+  tl.eventCallback('onComplete',function(){done=true});
+  setTimeout(function(){if(!done){done=true;tl.progress(1);document.getElementById('loader').style.display='none'}},3000);
 
   /* progress bar */
   gsap.to('#sprog',{scaleX:1,ease:'none',scrollTrigger:{start:0,end:'max',scrub:.3}});
